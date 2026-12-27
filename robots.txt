@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pratyusha012.github.io/knowyours/sitemap.xml
