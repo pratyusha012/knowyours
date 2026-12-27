@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Time Zone &amp; Unix Timestamp Converter | knowyours</title>
+  <meta name="description" content="Live world clocks, a DST-aware time zone converter including Nepal Time, and a Unix timestamp converter that runs in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Time Zone &amp; Unix Timestamp Converter | knowyours">
+  <meta property="og:description" content="World clocks and time conversion on your device.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "knowyours Time Converter",
+    "description": "World clocks, time zone converter and Unix timestamp converter.",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <style>
+    [hidden] { display: none !important; }
+    main section { margin-bottom: 2.5rem; }
+    .clock { display: block; font: 700 1.75rem var(--mono); font-variant-numeric: tabular-nums; }
+    .guide { max-width: 65ch; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="container nav" aria-label="Main">
+      <a class="brand" href="index.html">knowyours</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="password-generator.html">Password Generator</a></li>
+        <li><a href="time-converter.html" aria-current="page">Time Converter</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="container">
+    <h1>Time Converter</h1>
+    <noscript><p class="status error">Turn on JavaScript to use these tools.</p></noscript>
+
+    <section aria-labelledby="clocks-title">
+      <h2 id="clocks-title">Live world clocks</h2>
+      <div class="tool-grid" id="clocks"></div>
+    </section>
+
+    <section aria-labelledby="convert-title">
+      <h2 id="convert-title">Time zone converter</h2>
+      <div class="card">
+        <div class="field"><label for="when">Date and time</label><input type="datetime-local" id="when"></div>
+        <div class="field"><label for="source">Source time zone</label><select id="source"></select></div>
+        <label class="check" id="later-row" hidden><input type="checkbox" id="later"> Use the later occurrence</label>
+        <p class="status" id="convert-note" role="status"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th scope="col">Zone</th><th scope="col">Converted time</th></tr></thead>
+            <tbody id="targets"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="unix-title">
+      <h2 id="unix-title">Unix timestamp converter</h2>
+      <div class="card">
+        <p>Current Unix timestamp (seconds)</p>
+        <output class="output" id="now-unix"></output>
+        <button type="button" class="btn" id="copy">Copy</button>
+        <p class="status" id="copy-status" role="status"></p>
+      </div>
+      <div class="card">
+        <h3>Timestamp to date</h3>
+        <div class="field"><label for="stamp">Timestamp</label><input type="text" id="stamp" inputmode="text" autocomplete="off"></div>
+        <div class="field">
+          <label for="unit">Unit</label>
+          <select id="unit"><option value="auto">Detect automatically</option><option value="s">Seconds</option><option value="ms">Milliseconds</option></select>
+        </div>
+        <output class="output" id="date-result" aria-live="polite" style="white-space: pre-wrap"></output>
+      </div>
+      <div class="card">
+        <h3>Date to timestamp</h3>
+        <div class="field"><label for="date">Date and time</label><input type="datetime-local" id="date" step="1"></div>
+        <div class="field">
+          <label for="basis">Read this date as</label>
+          <select id="basis"><option value="local">Local time</option><option value="utc">UTC</option></select>
+        </div>
+        <output class="output" id="stamp-result" aria-live="polite" style="white-space: pre-wrap"></output>
+      </div>
+    </section>
+
+    <article class="guide">
+      <h2>Understanding time zones and timestamps</h2>
+      <p>Coordinated Universal Time (UTC) is the common reference for the world’s clocks. A UTC offset shows how far local time is ahead of or behind it. UTC+9, used in Japan, is nine hours ahead. A negative offset means local time is behind.</p>
+      <p>Offsets are not always whole hours. India uses UTC+5:30, while Nepal uses UTC+5:45. Nepal is therefore 15 minutes ahead of India throughout the year. When it is 12:00 UTC, clocks in Kathmandu read 17:45. Forgetting those 45 minutes is an easy way to miss a meeting.</p>
+      <p>Daylight Saving Time moves clocks, usually by one hour, for part of the year. Much of the United States starts it on the second Sunday in March and ends it on the first Sunday in November. The United Kingdom changes on the last Sundays of March and October. Nepal, India and Japan do not currently use it. These mismatched dates mean the gap between two cities can change. One local hour may be skipped in spring and repeated in autumn.</p>
+      <p>A Unix timestamp counts time elapsed since 1 January 1970 at 00:00 UTC, ignoring leap seconds. It identifies the same moment everywhere. Many systems store seconds, while JavaScript commonly uses milliseconds, so check the unit before converting.</p>
+      <p>Time zone rules can change when governments decide. This page relies on your browser’s time zone data, so keep your browser updated and confirm critical deadlines with an official source.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="password-generator.html">Password Generator</a></li>
+        <li><a href="time-converter.html">Time Converter</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="privacy-policy.html">Privacy Policy</a></li>
+      </ul>
+      <p>&copy; 2026 knowyours</p>
+    </div>
+  </footer>
+
+  <script>
+  (() => {
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const local = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+    const ZONES = [
+      ["Local Time", local], ["UTC", "UTC"], ["Nepal", "Asia/Kathmandu"], ["India", "Asia/Kolkata"],
+      ["US Eastern", "America/New_York"], ["US Pacific", "America/Los_Angeles"],
+      ["UK", "Europe/London"], ["Japan", "Asia/Tokyo"]
+    ];
+
+    const cache = new Map();
+    function formatter(zone, options) {
+      const key = zone + JSON.stringify(options);
+      if (!cache.has(key)) cache.set(key, new Intl.DateTimeFormat("en-GB", { timeZone: zone, ...options }));
+      return cache.get(key);
+    }
+    const TIME = { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" };
+    const DATE = { weekday: "short", day: "numeric", month: "short", year: "numeric" };
+    const FULL = { ...DATE, ...TIME, timeZoneName: "short" };
+
+    // Zone offset in milliseconds at a given instant.
+    function offset(zone, ms) {
+      const p = {};
+      formatter(zone, { year: "numeric", month: "numeric", day: "numeric", ...TIME })
+        .formatToParts(ms).forEach(({ type, value }) => { p[type] = Number(value); });
+      return Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute, p.second) - Math.floor(ms / 1000) * 1000;
+    }
+
+    // Turns a datetime-local value in a zone into matching instants.
+    function toInstants(value, zone) {
+      const wall = Date.parse(value + "Z");
+      if (!Number.isFinite(wall) || Number(value.split("-")[0]) < 1900) return null;
+      const before = offset(zone, wall - 86400000);
+      const after = offset(zone, wall + 86400000);
+      const matches = [...new Set([before, after])]
+        .map((o) => wall - o)
+        .filter((t) => t + offset(zone, t) === wall)
+        .sort((a, b) => a - b);
+      // No match means the clocks skipped this time: move it forward.
+      return matches.length ? { list: matches, skipped: false } : { list: [wall - before], skipped: true };
+    }
+
+    function inputValue(ms, zone, length) {
+      return new Date(ms + offset(zone, ms)).toISOString().slice(0, length);
+    }
+
+    function difference(ms) {
+      if (!ms) return "Same time";
+      const minutes = Math.round(Math.abs(ms) / 60000);
+      return `${Math.floor(minutes / 60)}h ${minutes % 60}m ${ms > 0 ? "ahead" : "behind"}`;
+    }
+
+    function addText(parent, tag, text, className) {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      if (className) el.className = className;
+      parent.append(el);
+      return el;
+    }
+
+    const clocks = ZONES.map(([name, zone]) => {
+      const card = addText($("clocks"), "div", "", "card");
+      addText(card, "h3", name);
+      const time = addText(card, "time", "", "clock");
+      const date = addText(card, "span", "");
+      addText(card, "p", zone);
+      return { zone, time, date };
+    });
+
+    function tick() {
+      const now = Date.now();
+      clocks.forEach(({ zone, time, date }) => {
+        time.textContent = formatter(zone, TIME).format(now);
+        time.dateTime = new Date(now).toISOString();
+        date.textContent = formatter(zone, DATE).format(now);
+      });
+      $("now-unix").textContent = Math.floor(now / 1000);
+      setTimeout(tick, 1000 - (Date.now() % 1000));
+    }
+
+    const all = typeof Intl.supportedValuesOf === "function" ? Intl.supportedValuesOf("timeZone") : [];
+    ZONES.forEach(([name, zone]) => $("source").add(new Option(`${name} (${zone})`, zone)));
+    all.filter((z) => !ZONES.some(([, used]) => used === z))
+      .forEach((z) => $("source").add(new Option(z, z)));
+
+    function convert() {
+      const zone = $("source").value;
+      const found = toInstants($("when").value, zone);
+      $("targets").textContent = "";
+      const repeated = found && found.list.length > 1;
+      $("later-row").hidden = !repeated;
+      $("convert-note").classList.toggle("error", !found || found.skipped);
+      if (!found) {
+        $("convert-note").textContent = "Enter a valid date and time from 1900 onward.";
+        return;
+      }
+      $("convert-note").textContent = found.skipped
+        ? "That time was skipped by a clock change, so it has been moved forward."
+        : repeated ? "This time happens twice because clocks go back. Choose which one you mean." : "";
+      const instant = found.list[repeated && $("later").checked ? 1 : 0];
+      ZONES.forEach(([name, target]) => {
+        const row = $("targets").insertRow();
+        addText(row, "th", name).scope = "row";
+        const cell = row.insertCell();
+        addText(cell, "div", formatter(target, FULL).format(instant));
+        addText(cell, "small", difference(offset(target, instant) - offset(zone, instant)));
+      });
+    }
+
+    function fromStamp() {
+      const raw = $("stamp").value.trim();
+      const unit = $("unit").value;
+      const isMs = unit === "ms" || (unit === "auto" && Math.abs(Number(raw)) >= 1e11);
+      const ms = Number(raw) * (isMs ? 1 : 1000);
+      if (!/^-?\d+$/.test(raw) || Math.abs(ms) > 8.64e15 || Number.isNaN(new Date(ms).getTime())) {
+        $("date-result").textContent = "Enter a whole-number timestamp within the supported range.";
+        return;
+      }
+      $("date-result").textContent =
+        `Read as ${isMs ? "milliseconds" : "seconds"}\nUTC: ${new Date(ms).toISOString()}\nLocal: ${formatter(local, FULL).format(ms)}`;
+    }
+
+    function toStamp() {
+      const found = toInstants($("date").value, $("basis").value === "utc" ? "UTC" : local);
+      if (!found) {
+        $("stamp-result").textContent = "Enter a valid date and time from 1900 onward.";
+        return;
+      }
+      const ms = found.list[0];
+      let note = "";
+      if (found.skipped) note = "\nThis local time was skipped, so it was moved forward.";
+      else if (found.list.length > 1) note = "\nThis local time occurs twice. Showing the earlier one.";
+      $("stamp-result").textContent = `Seconds: ${Math.floor(ms / 1000)}\nMilliseconds: ${ms}${note}`;
+    }
+
+    const start = Date.now();
+    $("source").value = local;
+    $("when").value = inputValue(start, local, 16);
+    $("date").value = inputValue(start, local, 19);
+    $("stamp").value = Math.floor(start / 1000);
+
+    ["when", "source"].forEach((id) => $(id).addEventListener("input", () => { $("later").checked = false; convert(); }));
+    $("later").addEventListener("change", convert);
+    ["stamp", "unit"].forEach((id) => $(id).addEventListener("input", fromStamp));
+    ["date", "basis"].forEach((id) => $(id).addEventListener("input", toStamp));
+
+    let copyTimer;
+    $("copy").addEventListener("click", async () => {
+      clearTimeout(copyTimer);
+      try {
+        await navigator.clipboard.writeText($("now-unix").textContent);
+        $("copy-status").className = "status";
+        $("copy-status").textContent = "Copied!";
+        copyTimer = setTimeout(() => { $("copy-status").textContent = ""; }, 2000);
+      } catch {
+        $("copy-status").className = "status error";
+        $("copy-status").textContent = "Copy failed. Select the number and copy it manually.";
+      }
+    });
+
+    tick();
+    convert();
+    fromStamp();
+    toStamp();
+  })();
+  </script>
+</body>
+</html>
