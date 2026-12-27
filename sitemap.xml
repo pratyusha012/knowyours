@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
-  <url><loc>https://github.io</loc></url>
-  <url><loc>https://github.io</loc></url>
-  <url><loc>https://github.io</loc></url>
-  <url><loc>https://github.io</loc></url>
-  <url><loc>https://github.io</loc></url>
+<urlset xmlns="http://www&#46;sitemaps&#46;org/schemas/sitemap/0.9">
+  <url><loc>https://pratyusha012&#46;github&#46;io/knowyours/</loc></url>
+  <url><loc>https://pratyusha012&#46;github&#46;io/knowyours/password-generator.html</loc></url>
+  <url><loc>https://pratyusha012&#46;github&#46;io/knowyours/time.html</loc></url>
+  <url><loc>https://pratyusha012&#46;github&#46;io/knowyours/about.html</loc></url>
+  <url><loc>https://pratyusha012&#46;github&#46;io/knowyours/privacy-policy.html</loc></url>
 </urlset>
